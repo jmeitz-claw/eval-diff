@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-diff-cli"
+version = "1.0.1"
+description = "Free deterministic behavioral diff for AI model, prompt and tool upgrades (EvalDiff Lite)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jon Meitz" }]
+dependencies = []
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+eval-diff = "eval_diff_lite.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jmeitz-claw/eval-diff"
+Repository = "https://github.com/jmeitz-claw/eval-diff"
+Issues = "https://github.com/jmeitz-claw/eval-diff/issues"
+Gumroad = "https://meitzcraft7.gumroad.com/l/sazloi"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["eval_diff_lite*"]

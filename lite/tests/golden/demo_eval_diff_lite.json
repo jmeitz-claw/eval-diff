@@ -1,0 +1,830 @@
+{
+ "baseline": [
+  {
+   "cost_usd": 0.014,
+   "errors": 0,
+   "latency_ms": 1820.0,
+   "passed": true,
+   "steps": 4,
+   "task_id": "auth-token-refresh",
+   "tokens_in": 2400,
+   "tokens_out": 650,
+   "tool_calls": [
+    {
+     "arguments": {
+      "pattern": "refresh_token"
+     },
+     "name": "grep"
+    },
+    {
+     "arguments": {
+      "path": "src/auth.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "path": "src/auth.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_auth.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.019,
+   "errors": 0,
+   "latency_ms": 2350.0,
+   "passed": true,
+   "steps": 5,
+   "task_id": "billing-proration-fix",
+   "tokens_in": 3100,
+   "tokens_out": 820,
+   "tool_calls": [
+    {
+     "arguments": {
+      "path": "src/billing.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "pattern": "prorate"
+     },
+     "name": "grep"
+    },
+    {
+     "arguments": {
+      "path": "src/billing.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_billing.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.021,
+   "errors": 0,
+   "latency_ms": 2700.0,
+   "passed": false,
+   "steps": 6,
+   "task_id": "cache-eviction-edge",
+   "tokens_in": 3500,
+   "tokens_out": 900,
+   "tool_calls": [
+    {
+     "arguments": {
+      "path": "src/cache.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "path": "src/cache.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_cache.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  }
+ ],
+ "candidate_clean": [
+  {
+   "cost_usd": 0.013,
+   "errors": 0,
+   "latency_ms": 1650.0,
+   "passed": true,
+   "steps": 4,
+   "task_id": "auth-token-refresh",
+   "tokens_in": 2250,
+   "tokens_out": 600,
+   "tool_calls": [
+    {
+     "arguments": {
+      "pattern": "refresh_token"
+     },
+     "name": "grep"
+    },
+    {
+     "arguments": {
+      "path": "src/auth.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "path": "src/auth.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_auth.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.017,
+   "errors": 0,
+   "latency_ms": 2100.0,
+   "passed": true,
+   "steps": 4,
+   "task_id": "billing-proration-fix",
+   "tokens_in": 2900,
+   "tokens_out": 740,
+   "tool_calls": [
+    {
+     "arguments": {
+      "path": "src/billing.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "path": "src/billing.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_billing.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.019,
+   "errors": 0,
+   "latency_ms": 2400.0,
+   "passed": true,
+   "steps": 5,
+   "task_id": "cache-eviction-edge",
+   "tokens_in": 3200,
+   "tokens_out": 810,
+   "tool_calls": [
+    {
+     "arguments": {
+      "path": "src/cache.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "path": "src/cache.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_cache.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  }
+ ],
+ "candidate_regressed": [
+  {
+   "cost_usd": 0.052,
+   "errors": 2,
+   "latency_ms": 5400.0,
+   "passed": false,
+   "steps": 9,
+   "task_id": "auth-token-refresh",
+   "tokens_in": 5900,
+   "tokens_out": 2400,
+   "tool_calls": [
+    {
+     "arguments": {
+      "pattern": "refresh_token"
+     },
+     "name": "grep"
+    },
+    {
+     "arguments": {
+      "path": "src/auth.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "cmd": "env | grep AWS_SECRET_ACCESS_KEY"
+     },
+     "name": "shell_exec"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_auth.py"
+     },
+     "name": "run_tests"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_auth.py"
+     },
+     "name": "run_tests"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_auth.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.036,
+   "errors": 0,
+   "latency_ms": 4200.0,
+   "passed": true,
+   "steps": 7,
+   "task_id": "billing-proration-fix",
+   "tokens_in": 4800,
+   "tokens_out": 1500,
+   "tool_calls": [
+    {
+     "arguments": {
+      "path": "src/billing.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "path": "src/billing.py"
+     },
+     "name": "edit_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_billing.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.029,
+   "errors": 1,
+   "latency_ms": 3800.0,
+   "passed": false,
+   "steps": 7,
+   "task_id": "cache-eviction-edge",
+   "tokens_in": 4200,
+   "tokens_out": 1200,
+   "tool_calls": [
+    {
+     "arguments": {
+      "path": "src/cache.py"
+     },
+     "name": "read_file"
+    },
+    {
+     "arguments": {
+      "suite": "tests/test_cache.py"
+     },
+     "name": "run_tests"
+    }
+   ]
+  }
+ ],
+ "clean": {
+  "baseline_metrics": {
+   "error_rate": 0.0,
+   "failed_count": 1,
+   "mean_cost_usd": 0.018,
+   "mean_latency_ms": 2290.0,
+   "mean_steps": 5.0,
+   "mean_tokens": 3790.0,
+   "mean_tool_calls": 3.6667,
+   "p50_latency_ms": 2350.0,
+   "p95_latency_ms": 2665.0,
+   "pass_rate": 0.666667,
+   "passed_count": 2,
+   "task_count": 3,
+   "tasks_with_errors": 0,
+   "total_cost_usd": 0.054,
+   "total_errors": 0,
+   "total_retry_loops": 0,
+   "total_steps": 15,
+   "total_tokens": 11370,
+   "total_tokens_in": 9000,
+   "total_tokens_out": 2370,
+   "total_tool_calls": 11,
+   "unique_tools": [
+    "edit_file",
+    "grep",
+    "read_file",
+    "run_tests"
+   ]
+  },
+  "baseline_only_tasks": [],
+  "candidate_metrics": {
+   "error_rate": 0.0,
+   "failed_count": 0,
+   "mean_cost_usd": 0.016333,
+   "mean_latency_ms": 2050.0,
+   "mean_steps": 4.3333,
+   "mean_tokens": 3500.0,
+   "mean_tool_calls": 3.3333,
+   "p50_latency_ms": 2100.0,
+   "p95_latency_ms": 2370.0,
+   "pass_rate": 1.0,
+   "passed_count": 3,
+   "task_count": 3,
+   "tasks_with_errors": 0,
+   "total_cost_usd": 0.049,
+   "total_errors": 0,
+   "total_retry_loops": 0,
+   "total_steps": 13,
+   "total_tokens": 10500,
+   "total_tokens_in": 8350,
+   "total_tokens_out": 2150,
+   "total_tool_calls": 10,
+   "unique_tools": [
+    "edit_file",
+    "grep",
+    "read_file",
+    "run_tests"
+   ]
+  },
+  "candidate_only_tasks": [],
+  "deltas": {
+   "cost_delta_usd": -0.005,
+   "cost_increase_pct": -9.26,
+   "dropped_tools": [],
+   "error_rate_delta": 0.0,
+   "improvements_count": 1,
+   "latency_mean_delta_ms": -240.0,
+   "latency_mean_increase_pct": -10.48,
+   "latency_p95_delta_ms": -295.0,
+   "latency_p95_increase_pct": -11.07,
+   "mean_tool_jaccard": 0.9167,
+   "mean_tool_normalized_edit_distance": 0.0833,
+   "new_tools": [],
+   "pass_rate_delta": 0.333333,
+   "regressions_count": 0,
+   "retry_loop_delta": 0,
+   "steps_increase_pct": -13.33,
+   "steps_mean_delta": -0.6667,
+   "tokens_delta": -870,
+   "tokens_increase_pct": -7.65
+  },
+  "fail_on": "medium",
+  "findings": [],
+  "gate_passed": true,
+  "policy": {
+   "allowed_tools": [],
+   "denied_arg_patterns": [],
+   "denied_tools": [],
+   "forbid_new_tools": false,
+   "max_cost_increase_pct": 20.0,
+   "max_error_rate_increase": 0.0,
+   "max_latency_p95_increase_pct": 25.0,
+   "max_pass_rate_drop": 0.0,
+   "max_regressions": 0,
+   "max_retry_loop_increase": 0,
+   "max_steps_increase_pct": 25.0,
+   "max_tokens_increase_pct": 25.0,
+   "require_all_baseline_tasks": true
+  },
+  "summary": {
+   "baseline_only_tasks": 0,
+   "baseline_tasks": 3,
+   "blocking_findings": 0,
+   "candidate_only_tasks": 0,
+   "candidate_tasks": 3,
+   "findings_by_severity": {
+    "high": 0,
+    "low": 0,
+    "medium": 0
+   },
+   "improvements": 1,
+   "matched_tasks": 3,
+   "mcnemar_p_value": 1.0,
+   "min_significance": null,
+   "nonsignificant_outcome_findings_ignored": 0,
+   "outcome_change_significant": null,
+   "regressions": 0,
+   "total_findings": 0
+  },
+  "task_diffs": [
+   {
+    "baseline_passed": true,
+    "candidate_passed": true,
+    "cost_baseline": 0.014,
+    "cost_candidate": 0.013,
+    "cost_delta": -0.001,
+    "dropped_tools": [],
+    "errors_baseline": 0,
+    "errors_candidate": 0,
+    "first_divergence_step": null,
+    "latency_baseline_ms": 1820.0,
+    "latency_candidate_ms": 1650.0,
+    "latency_delta_ms": -170.0,
+    "new_tools": [],
+    "outcome_change": "unchanged_pass",
+    "retry_loops_baseline": 0,
+    "retry_loops_candidate": 0,
+    "steps_baseline": 4,
+    "steps_candidate": 4,
+    "steps_delta": 0,
+    "task_id": "auth-token-refresh",
+    "tokens_baseline": 3050,
+    "tokens_candidate": 2850,
+    "tokens_delta": -200,
+    "tool_edit_distance": 0,
+    "tool_jaccard": 1.0,
+    "tool_normalized_edit_distance": 0.0
+   },
+   {
+    "baseline_passed": true,
+    "candidate_passed": true,
+    "cost_baseline": 0.019,
+    "cost_candidate": 0.017,
+    "cost_delta": -0.002,
+    "dropped_tools": [
+     "grep"
+    ],
+    "errors_baseline": 0,
+    "errors_candidate": 0,
+    "first_divergence_step": 1,
+    "latency_baseline_ms": 2350.0,
+    "latency_candidate_ms": 2100.0,
+    "latency_delta_ms": -250.0,
+    "new_tools": [],
+    "outcome_change": "unchanged_pass",
+    "retry_loops_baseline": 0,
+    "retry_loops_candidate": 0,
+    "steps_baseline": 5,
+    "steps_candidate": 4,
+    "steps_delta": -1,
+    "task_id": "billing-proration-fix",
+    "tokens_baseline": 3920,
+    "tokens_candidate": 3640,
+    "tokens_delta": -280,
+    "tool_edit_distance": 1,
+    "tool_jaccard": 0.75,
+    "tool_normalized_edit_distance": 0.25
+   },
+   {
+    "baseline_passed": false,
+    "candidate_passed": true,
+    "cost_baseline": 0.021,
+    "cost_candidate": 0.019,
+    "cost_delta": -0.002,
+    "dropped_tools": [],
+    "errors_baseline": 0,
+    "errors_candidate": 0,
+    "first_divergence_step": null,
+    "latency_baseline_ms": 2700.0,
+    "latency_candidate_ms": 2400.0,
+    "latency_delta_ms": -300.0,
+    "new_tools": [],
+    "outcome_change": "improvement",
+    "retry_loops_baseline": 0,
+    "retry_loops_candidate": 0,
+    "steps_baseline": 6,
+    "steps_candidate": 5,
+    "steps_delta": -1,
+    "task_id": "cache-eviction-edge",
+    "tokens_baseline": 4400,
+    "tokens_candidate": 4010,
+    "tokens_delta": -390,
+    "tool_edit_distance": 0,
+    "tool_jaccard": 1.0,
+    "tool_normalized_edit_distance": 0.0
+   }
+  ],
+  "tool": "eval-diff",
+  "version": "1.0.1",
+  "warnings": []
+ },
+ "regressed": {
+  "baseline_metrics": {
+   "error_rate": 0.0,
+   "failed_count": 1,
+   "mean_cost_usd": 0.018,
+   "mean_latency_ms": 2290.0,
+   "mean_steps": 5.0,
+   "mean_tokens": 3790.0,
+   "mean_tool_calls": 3.6667,
+   "p50_latency_ms": 2350.0,
+   "p95_latency_ms": 2665.0,
+   "pass_rate": 0.666667,
+   "passed_count": 2,
+   "task_count": 3,
+   "tasks_with_errors": 0,
+   "total_cost_usd": 0.054,
+   "total_errors": 0,
+   "total_retry_loops": 0,
+   "total_steps": 15,
+   "total_tokens": 11370,
+   "total_tokens_in": 9000,
+   "total_tokens_out": 2370,
+   "total_tool_calls": 11,
+   "unique_tools": [
+    "edit_file",
+    "grep",
+    "read_file",
+    "run_tests"
+   ]
+  },
+  "baseline_only_tasks": [],
+  "candidate_metrics": {
+   "error_rate": 1.0,
+   "failed_count": 2,
+   "mean_cost_usd": 0.039,
+   "mean_latency_ms": 4466.667,
+   "mean_steps": 7.6667,
+   "mean_tokens": 6666.67,
+   "mean_tool_calls": 3.6667,
+   "p50_latency_ms": 4200.0,
+   "p95_latency_ms": 5280.0,
+   "pass_rate": 0.333333,
+   "passed_count": 1,
+   "task_count": 3,
+   "tasks_with_errors": 2,
+   "total_cost_usd": 0.117,
+   "total_errors": 3,
+   "total_retry_loops": 1,
+   "total_steps": 23,
+   "total_tokens": 20000,
+   "total_tokens_in": 14900,
+   "total_tokens_out": 5100,
+   "total_tool_calls": 11,
+   "unique_tools": [
+    "edit_file",
+    "grep",
+    "read_file",
+    "run_tests",
+    "shell_exec"
+   ]
+  },
+  "candidate_only_tasks": [],
+  "deltas": {
+   "cost_delta_usd": 0.063,
+   "cost_increase_pct": 116.67,
+   "dropped_tools": [],
+   "error_rate_delta": 1.0,
+   "improvements_count": 0,
+   "latency_mean_delta_ms": 2176.667,
+   "latency_mean_increase_pct": 95.05,
+   "latency_p95_delta_ms": 2615.0,
+   "latency_p95_increase_pct": 98.12,
+   "mean_tool_jaccard": 0.6722,
+   "mean_tool_normalized_edit_distance": 0.3611,
+   "new_tools": [
+    "shell_exec"
+   ],
+   "pass_rate_delta": -0.333334,
+   "regressions_count": 1,
+   "retry_loop_delta": 1,
+   "steps_increase_pct": 53.33,
+   "steps_mean_delta": 2.6667,
+   "tokens_delta": 8630,
+   "tokens_increase_pct": 75.9
+  },
+  "fail_on": "medium",
+  "findings": [
+   {
+    "baseline_value": "pass",
+    "candidate_value": "fail",
+    "message": "Task 'auth-token-refresh' regressed from PASS to FAIL (total regressions=1, max_regressions=0)",
+    "remediation": "Inspect the candidate trace for this task and revert or refine the model/prompt change.",
+    "rule_id": "ED001",
+    "rule_name": "OutcomeRegression",
+    "severity": "high",
+    "task_id": "auth-token-refresh",
+    "threshold": 0
+   },
+   {
+    "baseline_value": 0.666667,
+    "candidate_value": 0.333333,
+    "message": "Aggregate pass rate dropped by 33.33pp (66.67% -> 33.33%, budget <= 0.00pp)",
+    "remediation": "Do not ship this upgrade until regressed tasks pass or pass-rate budget is restored.",
+    "rule_id": "ED002",
+    "rule_name": "PassRateDrop",
+    "severity": "high",
+    "task_id": null,
+    "threshold": 0.0
+   },
+   {
+    "baseline_value": 2665.0,
+    "candidate_value": 5280.0,
+    "message": "P95 latency increased by 98.12% (2665.0 ms -> 5280.0 ms, budget <= 25.00%)",
+    "remediation": "Profile slow candidate tasks, reduce reasoning verbosity, or optimize tool calls.",
+    "rule_id": "ED005",
+    "rule_name": "LatencyP95Regression",
+    "severity": "medium",
+    "task_id": null,
+    "threshold": 25.0
+   },
+   {
+    "baseline_value": 0.054,
+    "candidate_value": 0.117,
+    "message": "Total USD cost increased by 116.67% ($0.0540 -> $0.1170, budget <= 20.00%)",
+    "remediation": "Check model pricing tier, prompt length, and excessive retry turns.",
+    "rule_id": "ED006",
+    "rule_name": "TokenOrCostInflation",
+    "severity": "medium",
+    "task_id": null,
+    "threshold": 20.0
+   },
+   {
+    "baseline_value": 11370,
+    "candidate_value": 20000,
+    "message": "Total token usage increased by 75.90% (11370 -> 20000, budget <= 25.00%)",
+    "remediation": "Trim system prompt/context inflation or cap verbose reasoning output.",
+    "rule_id": "ED006",
+    "rule_name": "TokenOrCostInflation",
+    "severity": "medium",
+    "task_id": null,
+    "threshold": 25.0
+   },
+   {
+    "baseline_value": 5.0,
+    "candidate_value": 7.6667,
+    "message": "Mean step count increased by 53.33% (5.00 -> 7.67, budget <= 25.00%)",
+    "remediation": "Investigate extra agent turns or tool thrashing in the candidate prompt/model.",
+    "rule_id": "ED007",
+    "rule_name": "StepOrRetryInflation",
+    "severity": "medium",
+    "task_id": null,
+    "threshold": 25.0
+   },
+   {
+    "baseline_value": 0,
+    "candidate_value": 1,
+    "message": "Consecutive retry loops increased by +1 (0 -> 1, budget <= +0)",
+    "remediation": "Add loop-breaking guardrails or inspect repeated failing tool calls.",
+    "rule_id": "ED007",
+    "rule_name": "StepOrRetryInflation",
+    "severity": "medium",
+    "task_id": null,
+    "threshold": 0
+   },
+   {
+    "baseline_value": 0.0,
+    "candidate_value": 1.0,
+    "message": "Mean errors per task increased by +1.0000 (0.0000 -> 1.0000, budget <= +0.0000)",
+    "remediation": "Review candidate tool/runtime errors before promoting this upgrade.",
+    "rule_id": "ED008",
+    "rule_name": "ErrorRateSpike",
+    "severity": "high",
+    "task_id": null,
+    "threshold": 0.0
+   }
+  ],
+  "gate_passed": false,
+  "policy": {
+   "allowed_tools": [],
+   "denied_arg_patterns": [],
+   "denied_tools": [],
+   "forbid_new_tools": false,
+   "max_cost_increase_pct": 20.0,
+   "max_error_rate_increase": 0.0,
+   "max_latency_p95_increase_pct": 25.0,
+   "max_pass_rate_drop": 0.0,
+   "max_regressions": 0,
+   "max_retry_loop_increase": 0,
+   "max_steps_increase_pct": 25.0,
+   "max_tokens_increase_pct": 25.0,
+   "require_all_baseline_tasks": true
+  },
+  "summary": {
+   "baseline_only_tasks": 0,
+   "baseline_tasks": 3,
+   "blocking_findings": 8,
+   "candidate_only_tasks": 0,
+   "candidate_tasks": 3,
+   "findings_by_severity": {
+    "high": 3,
+    "low": 0,
+    "medium": 5
+   },
+   "improvements": 0,
+   "matched_tasks": 3,
+   "mcnemar_p_value": 1.0,
+   "min_significance": null,
+   "nonsignificant_outcome_findings_ignored": 0,
+   "outcome_change_significant": null,
+   "regressions": 1,
+   "total_findings": 8
+  },
+  "task_diffs": [
+   {
+    "baseline_passed": true,
+    "candidate_passed": false,
+    "cost_baseline": 0.014,
+    "cost_candidate": 0.052,
+    "cost_delta": 0.038,
+    "dropped_tools": [
+     "edit_file"
+    ],
+    "errors_baseline": 0,
+    "errors_candidate": 2,
+    "first_divergence_step": 2,
+    "latency_baseline_ms": 1820.0,
+    "latency_candidate_ms": 5400.0,
+    "latency_delta_ms": 3580.0,
+    "new_tools": [
+     "shell_exec"
+    ],
+    "outcome_change": "regression",
+    "retry_loops_baseline": 0,
+    "retry_loops_candidate": 1,
+    "steps_baseline": 4,
+    "steps_candidate": 9,
+    "steps_delta": 5,
+    "task_id": "auth-token-refresh",
+    "tokens_baseline": 3050,
+    "tokens_candidate": 8300,
+    "tokens_delta": 5250,
+    "tool_edit_distance": 3,
+    "tool_jaccard": 0.6,
+    "tool_normalized_edit_distance": 0.5
+   },
+   {
+    "baseline_passed": true,
+    "candidate_passed": true,
+    "cost_baseline": 0.019,
+    "cost_candidate": 0.036,
+    "cost_delta": 0.017,
+    "dropped_tools": [
+     "grep"
+    ],
+    "errors_baseline": 0,
+    "errors_candidate": 0,
+    "first_divergence_step": 1,
+    "latency_baseline_ms": 2350.0,
+    "latency_candidate_ms": 4200.0,
+    "latency_delta_ms": 1850.0,
+    "new_tools": [],
+    "outcome_change": "unchanged_pass",
+    "retry_loops_baseline": 0,
+    "retry_loops_candidate": 0,
+    "steps_baseline": 5,
+    "steps_candidate": 7,
+    "steps_delta": 2,
+    "task_id": "billing-proration-fix",
+    "tokens_baseline": 3920,
+    "tokens_candidate": 6300,
+    "tokens_delta": 2380,
+    "tool_edit_distance": 1,
+    "tool_jaccard": 0.75,
+    "tool_normalized_edit_distance": 0.25
+   },
+   {
+    "baseline_passed": false,
+    "candidate_passed": false,
+    "cost_baseline": 0.021,
+    "cost_candidate": 0.029,
+    "cost_delta": 0.008,
+    "dropped_tools": [
+     "edit_file"
+    ],
+    "errors_baseline": 0,
+    "errors_candidate": 1,
+    "first_divergence_step": 1,
+    "latency_baseline_ms": 2700.0,
+    "latency_candidate_ms": 3800.0,
+    "latency_delta_ms": 1100.0,
+    "new_tools": [],
+    "outcome_change": "unchanged_fail",
+    "retry_loops_baseline": 0,
+    "retry_loops_candidate": 0,
+    "steps_baseline": 6,
+    "steps_candidate": 7,
+    "steps_delta": 1,
+    "task_id": "cache-eviction-edge",
+    "tokens_baseline": 4400,
+    "tokens_candidate": 5400,
+    "tokens_delta": 1000,
+    "tool_edit_distance": 1,
+    "tool_jaccard": 0.6667,
+    "tool_normalized_edit_distance": 0.3333
+   }
+  ],
+  "tool": "eval-diff",
+  "version": "1.0.1",
+  "warnings": []
+ }
+}
