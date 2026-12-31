@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.1 — 2026-12-29
+- Free edition: removed the custom policy loader and validator; Lite always evaluates the built-in default policy, and `compare_runs()` rejects custom policy objects. Added guard tests for imports, behavior, source and built archives.
 - Fix: CSV files containing NUL bytes are rejected with exit code 2 and an error naming the row.
 - Fix: string pass flags such as "false", "0" and "no" were read as passed; unknown values are now a clean error.
 - Fix: NaN/Infinity policy thresholds are rejected.

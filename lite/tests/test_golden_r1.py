@@ -143,10 +143,10 @@ def build_golden(tmp):
         kw = {}
         if i % 7 == 3:
             kw["min_significance"] = 0.05
-        pcfg = policy_mod.parse_policy_dict(pol) if pol is not None else None
-        rep = engine.compare_runs(parser.load_traces(bp), parser.load_traces(cp), policy=pcfg,
+        # Lite always uses the built-in default policy (custom policies are paid-only).
+        rep = engine.compare_runs(parser.load_traces(bp), parser.load_traces(cp),
                                   fail_on=fail_on, baseline_path=bp, candidate_path=cp, **kw)
-        out.append({"case": i, "fail_on": fail_on, "policy": pol, "report": normalize(rep.to_dict())})
+        out.append({"case": i, "fail_on": fail_on, "policy": None, "report": normalize(rep.to_dict())})
     return out
 
 

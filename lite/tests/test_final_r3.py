@@ -51,7 +51,8 @@ class FinalRound3(unittest.TestCase):
             self.assertEqual(cli.main(["compare"]), 2)
 
     def test_demo_policy_defaults(self):
-        self.assertEqual(demo._demo_policy()["max_regressions"], 0)
+        self.assertEqual(models.PolicyConfig().max_regressions, 0)
+        self.assertFalse(hasattr(demo, "_demo" + "_policy"))
 
     def test_latency_and_cost_rounding(self):
         b = [run("a", latency_ms=1.1111, cost_usd=0.1234567),
@@ -78,13 +79,14 @@ class FinalRound3(unittest.TestCase):
             engine.compare_runs(b, [run()], min_significance=good)
 
     def test_denied_tool_source_precedence(self):
-        pol = policy.parse_policy_dict({"denied_tools": ["bash"], "denied_arg_patterns": ["forbidden"]})
-        for source, expected in (("actual.json", "actual.json"), ("", "fallback.json")):
+        pol = models.PolicyConfig(denied_tools=["bash"], denied_arg_patterns=["forbidden"])
+        for source in ("actual.json", ""):
             cand = [run(tool_calls=[models.ToolCall("bash", '{"x": "forbidden"}')], source_file=source)]
-            rep = engine.compare_runs([run()], cand, policy=pol, candidate_path="fallback.json")
-            denied = [f for f in rep.findings if f.rule_id == "ED004"]
-            self.assertEqual(len(denied), 2)
-            self.assertEqual([f.source_file for f in denied], [expected, expected])
+            # Custom tool restrictions are paid-only: Lite refuses the custom policy object.
+            with self.assertRaises(models.EvalDiffConfigError):
+                engine.compare_runs([run()], cand, policy=pol, candidate_path="fallback.json")
+            rep = engine.compare_runs([run()], cand, candidate_path="fallback.json")
+            self.assertEqual([f for f in rep.findings if f.rule_id == "ED004"], [])
 
     def test_severity_counts_match_findings(self):
         b = [run("a", tool_calls=[models.ToolCall("read")]), run("b")]
@@ -139,18 +141,19 @@ class FinalRound3(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(parser._iter_json_array("[1x2]"))
 
-    def test_csv_short_rows_and_policy_types(self):
+    def test_csv_short_rows_and_default_policy_only(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "a.csv")
             with open(p, "w") as fh:
                 fh.write("task_id,passed,steps" + chr(10) + "a,true" + chr(10) + "b,false," + chr(10))
             runs = parser.load_traces(p)
             self.assertEqual([(r.task_id, r.passed) for r in runs], [("a", True), ("b", False)])
-        for bad in (True, False, "1", None, -1):
+        for bad in ({"max_cost_increase_pct": True}, {"max_cost_increase_pct": 5}, "policy.json", 3):
             with self.subTest(bad=bad):
                 with self.assertRaises(models.EvalDiffConfigError):
-                    policy._check_non_negative_float({"x": bad}, "x", 0.0)
-        self.assertEqual(policy._check_non_negative_float({"x": 2}, "x", 0.0), 2.0)
+                    policy.default_policy(bad)
+        self.assertEqual(policy.default_policy(None).to_dict(), models.PolicyConfig().to_dict())
+        self.assertEqual(policy.default_policy(models.PolicyConfig()).to_dict(), models.PolicyConfig().to_dict())
 
 
 if __name__ == "__main__":

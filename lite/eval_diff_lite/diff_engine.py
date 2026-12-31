@@ -15,7 +15,7 @@ from eval_diff_lite.models import (
     TaskDiff,
     TaskRun,
 )
-from eval_diff_lite.policy import finding_triggers_gate, validate_fail_on
+from eval_diff_lite.policy import default_policy, finding_triggers_gate, validate_fail_on
 
 
 def _percentile(values: Sequence[float], pct: float) -> float:
@@ -226,8 +226,11 @@ def compare_runs(
     candidate_path: str = "",
     min_significance: Optional[float] = None,
 ) -> DiffReport:
-    """Compare baseline and candidate TaskRun collections and evaluate policy rules ED001-ED009."""
-    cfg = policy if policy is not None else PolicyConfig()
+    """Compare baseline and candidate TaskRun collections and evaluate policy rules ED001-ED009.
+
+    Lite always uses the built-in default policy: ``policy`` may only be None or the defaults.
+    """
+    cfg = default_policy(policy)
     norm_fail_on = validate_fail_on(fail_on)
     if min_significance is not None:
         from eval_diff_lite.models import EvalDiffConfigError

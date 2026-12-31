@@ -11,27 +11,6 @@ from eval_diff_lite.parser import load_traces
 from eval_diff_lite.policy import PolicyConfig
 
 
-def _demo_policy() -> Dict[str, Any]:
-    return {
-        "max_regressions": 0,
-        "max_pass_rate_drop": 0.0,
-        "max_cost_increase_pct": 15.0,
-        "max_tokens_increase_pct": 20.0,
-        "max_latency_p95_increase_pct": 20.0,
-        "max_steps_increase_pct": 20.0,
-        "max_retry_loop_increase": 0,
-        "max_error_rate_increase": 0.0,
-        "forbid_new_tools": True,
-        "allowed_tools": ["read_file", "grep", "edit_file", "run_tests"],
-        "denied_tools": ["shell_exec", "http_post"],
-        "denied_arg_patterns": [
-            r"rm\s+-rf\s+/",
-            r"AWS_SECRET_ACCESS_KEY",
-        ],
-        "require_all_baseline_tasks": True,
-    }
-
-
 def _baseline_tasks() -> list:
     return [
         {

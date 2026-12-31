@@ -69,12 +69,12 @@ class MutationKillers(unittest.TestCase):
         runs = parser.load_traces(p)
         self.assertEqual([r.task_id for r in runs], ["mystream"])
 
-    def test_policy_rejects_bool_integer_fields(self):
-        pol = json.loads(policy_mod.starter_policy_json())
-        key = "max_regressions"
-        pol[key] = True
+    def test_custom_policy_objects_are_rejected(self):
+        from eval_diff_lite.models import PolicyConfig
         with self.assertRaises(Exception):
-            policy_mod.parse_policy_dict(pol)
+            policy_mod.default_policy(PolicyConfig(max_regressions=True))
+        with self.assertRaises(Exception):
+            policy_mod.default_policy({"max_regressions": 3})
 
     def test_non_ascii_arguments_canonicalize_literally(self):
         self.assertEqual(parser._canonicalize_args({"k": "caf\u00e9"}), '{"k":"caf\u00e9"}')
