@@ -6,6 +6,8 @@ Free and MIT licensed. Runs locally on your computer with Python 3.9+ and no dep
 
 ## Quickstart
 
+EvalDiff Lite is available on [PyPI](https://pypi.org/project/eval-diff-cli/).
+
 ```bash
 pip install eval-diff-cli
 eval-diff demo
